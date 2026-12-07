@@ -50,36 +50,35 @@ block-beta
 Components communicate through Unix domain sockets or TCP. Key system dependencies:
 
 ```mermaid
-graph TD
-  subgraph "Hypervisor Baremetal Node"
-    systemd["systemd"]
-    libvirt["LibVirt"]
-    network["Networking (iptables / OVS)"]
-    os_vif["os_vif"]
-    journal["Journald"]
-    subgraph "Virtual Machines"
-      vm1["Virtual Machine 1"]
-      vm2["Virtual Machine 2"]
-    end
-    subgraph "Containerized Agents"
-      kvm_agent["KVM Node Agent"]
-      nova_agent["Nova Agent"]
-      neutron_agent["Neutron Agent"]
-      ha_agent["HA Agent"]
-      logs_collector["Logs Collector"]
-    end
+flowchart LR
+  subgraph agents ["Containerized Agents"]
+    direction TB
+    kvm["KVM Node Agent"]
+    nova["Nova Agent"]
+    neutron["Neutron Agent"]
+    ha["HA Agent"]
+    logs["Logs Collector"]
   end
 
-  libvirt --> vm1
-  libvirt --> vm2
-  kvm_agent -- accesses --> libvirt
-  kvm_agent -- accesses --> systemd
-  nova_agent -- manages compute --> libvirt
-  nova_agent -- plugs interfaces --> os_vif
+  subgraph host ["Host Facilities"]
+    direction TB
+    libvirt["LibVirt"]
+    systemd["systemd"]
+    os_vif["os_vif"]
+    network["Networking<br/>(iptables / OVS)"]
+    journal["Journald"]
+    vms["Virtual Machines"]
+  end
+
+  kvm -- accesses --> libvirt
+  kvm -- accesses --> systemd
+  nova -- manages compute --> libvirt
+  nova -- plugs interfaces --> os_vif
   os_vif -- configures --> network
-  neutron_agent -- manages networking --> network
-  ha_agent -- ensures reliability --> libvirt
-  logs_collector -- collects logs --> journal
+  neutron -- manages networking --> network
+  ha -- ensures reliability --> libvirt
+  logs -- collects logs --> journal
+  libvirt -- runs --> vms
 ```
 
 ## KVM Node Agent
@@ -90,12 +89,12 @@ graph TD
 
 The Node Agent runs on each hypervisor and exposes the node's hardware state and VM inventory to the Kubernetes API through two CRDs:
 
-### `hypervisors.kvm.cloud.sap`
+### `hypervisors.kvm.cobaltcore.dev`
 
 Represents a hypervisor node. Tracks hardware model, CPU/memory topology, GardenLinux version, running VMs, and systemd service status.
 
 ```shell
-$ kubectl get hypervisors.kvm.cloud.sap
+$ kubectl get hypervisors.kvm.cobaltcore.dev
 NAME            NODE            VERSION               INSTANCES   HARDWARE               KERNEL          AGE
 node001-bb234   node001-bb234   Garden Linux 1933.0   11          PowerEdge R860         6.12.38-amd64   4d8h
 node006-bb123   node006-bb123   Garden Linux 1933.0   0           ProLiant DL560 Gen11   6.12.38-amd64   27h
@@ -103,12 +102,12 @@ node006-bb123   node006-bb123   Garden Linux 1933.0   0           ProLiant DL560
 
 See the full spec for details.
 
-### `migrations.kvm.cloud.sap`
+### `migrations.kvm.cobaltcore.dev`
 
 Tracks live migration operations between hypervisors - source, destination, progress (data transferred, memory iteration, elapsed time).
 
 ```shell
-$ kubectl get migrations.kvm.cloud.sap
+$ kubectl get migrations.kvm.cobaltcore.dev
 NAME                                   ORIGIN          DESTINATION     TYPE        OPERATION       STARTED   ELAPSED     DATA TOTAL
 12e479eb-6bef-4fdb-bfdc-0388df68bed9   node002-bb086   node008-bb086   completed   migration_in    74d       2.755s      4.0 GiB
 1552e60a-bdba-4850-84da-07dd635bce2c   node006-bb086   node003-bb087   completed   migration_out   22d       35.078s     64.0 GiB

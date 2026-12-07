@@ -62,7 +62,7 @@ See [Compute - Hypervisor](/compute/hypervisor) for configuration options.
 Create a `Hypervisor` resource to register your compute node:
 
 ```yaml
-apiVersion: kvm.cloud.sap/v1
+apiVersion: kvm.cobaltcore.dev/v1
 kind: Hypervisor
 metadata:
   name: hypervisor-01
