@@ -53,7 +53,6 @@ Follow the [Minimal Environment](/getting-started/minimal) guide first to unders
 - [ ] Hypervisor Operator installed and all hypervisors registered
 - [ ] HA Service configured - see [Compute - HA Service](/compute/ha-service)
 - [ ] Live migration tested between hypervisor nodes
-- [ ] (Optional) GPU/SR-IOV configured - see [Compute - GPU](/compute/gpu)
 
 ### Storage layer
 

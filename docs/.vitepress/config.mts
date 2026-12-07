@@ -82,7 +82,7 @@ function operationsSidebar() {
 // a collapsible group with its own Overview + child pages.
 function documentationSidebar() {
   const gettingStartedItems = sectionItems('getting-started', '/getting-started/');
-  const controlPlaneItems = sectionItems('control-plane', '/control-plane/');
+  const managedKubernetesItems = sectionItems('managed-kubernetes', '/managed-kubernetes/');
   const bareMetalItems = sectionItems('bare-metal', '/bare-metal/');
   const computeItems = sectionItems('compute', '/compute/');
   const storageItems = sectionItems('storage', '/storage/', { excludePattern: ['observability/**'] });
@@ -107,10 +107,10 @@ function documentationSidebar() {
           items: [{ text: 'Overview', link: 'index.md' }, ...gettingStartedItems],
         },
         {
-          text: 'Control Plane',
+          text: 'Managed Kubernetes',
           collapsed: true,
-          base: '/control-plane/',
-          items: [{ text: 'Overview', link: 'index.md' }, ...controlPlaneItems],
+          base: '/managed-kubernetes/',
+          items: [{ text: 'Overview', link: 'index.md' }, ...managedKubernetesItems],
         },
         {
           text: 'Network',
@@ -149,7 +149,7 @@ function documentationSidebar() {
   return {
     '/about/': { items: sharedItems },
     '/getting-started/': { items: sharedItems },
-    '/control-plane/': { items: sharedItems },
+    '/managed-kubernetes/': { items: sharedItems },
     '/bare-metal/': { items: sharedItems },
     '/compute/': { items: sharedItems },
     '/storage/': { items: sharedItems },
