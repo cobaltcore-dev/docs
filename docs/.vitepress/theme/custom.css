@@ -50,6 +50,10 @@ html.dark img[title="apeirora_logo"] {
   border-radius: 12px;
 }
 
+.sci-logo--dark { display: none; }
+html.dark .sci-logo--light { display: none; }
+html.dark .sci-logo--dark { display: inline; }
+
 .vp-doc h2 {
   border-top: none;
   padding-top: 0;

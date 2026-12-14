@@ -39,6 +39,14 @@ features:
     details: A unified UI for managing VMs, networks, and storage - backed by Greenhouse for team-scoped monitoring and operations.
 ---
 
+<div class="VPFeatures" style="padding-top: 3rem; padding-bottom: 0; font-size: 1.5rem; font-weight: 600;">Adopted By</div>
+<div class="VPFeatures" style="padding-top: 1.5rem; padding-bottom: 3rem; display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: center;">
+  <a href="https://www.sap.com/products/technology-platform/cloud-infrastructure.html" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; text-decoration: none;">
+    <img class="sci-logo sci-logo--light" src="/assets/adoption/sci-external-black.svg" alt="SAP Cloud Infrastructure" style="height: 2.5rem;" />
+    <img class="sci-logo sci-logo--dark" src="/assets/adoption/sci-external-white.svg" alt="SAP Cloud Infrastructure" style="height: 2.5rem;" />
+  </a>
+</div>
+
 <div class="VPFeatures" style="padding-top: 3rem; padding-bottom: 0; font-size: 1.5rem; font-weight: 600;">Featured Talk</div>
 <div class="VPFeatures" style="padding-top: 1rem; padding-bottom: 3rem;">
   <p style="color: var(--vp-c-text-2); margin-bottom: 1.25rem;">
