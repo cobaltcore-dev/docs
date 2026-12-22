@@ -6,14 +6,14 @@ outline: deep
 
 # Platform Overview
 
-CobaltCore operations are managed by the [Cloudoperators](https://cloudoperators.dev) platform — a set of tools and processes for operating Kubernetes-based cloud native infrastructure.
+CobaltCore operations are managed by the [Cloudoperators](https://cloudoperators.dev) platform, a set of tools and processes for operating Kubernetes-based cloud native infrastructure.
 
 Cloudoperators provides building blocks for day-2 operations in a Kubernetes-based cloud stack:
 
-- **Authentication (authN)** — identity and access bootstrapping
-- **Authorization (authZ)** — policy-driven access control
-- **Observability** — metrics, logs, and tracing integration
-- **Security & compliance** — continuous enforcement of security posture
+- **Authentication (authN)**: identity and access bootstrapping
+- **Authorization (authZ)**: policy-driven access control
+- **Observability**: metrics, logs, and tracing integration
+- **Security & compliance**: continuous enforcement of security posture
 
 The orchestrating layer is **Greenhouse**, the Operations Platform, which provides the glue to deliver an out-of-the-box experience:
 
