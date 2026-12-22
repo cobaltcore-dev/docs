@@ -124,7 +124,7 @@ See the full spec for details.
 The HA Agent subscribes to libvirt domain events and periodically reports instance state and host uptime to the central [HA Service](/compute/ha-service). The HA Service uses this telemetry to detect unhealthy nodes and trigger evacuation.
 
 ```mermaid
-graph TB;
+graph TB
     subgraph controlplane [Control Plane]
     kvm_ha_service(KVM HA Service)
     end
