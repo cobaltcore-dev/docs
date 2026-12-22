@@ -17,7 +17,7 @@ The KVM High Availability Service monitors hypervisor health across the cluster 
 Each hypervisor runs the [KVM HA Agent](/compute/hypervisor#kvm-ha-agent), which pushes telemetry (libvirt events, instance state, uptime) to the HA Service. The HA Service processes this data, tracks hypervisor health over time, and calls Nova's evacuation API when a node is determined to be unhealthy.
 
 ```mermaid
-graph LR;
+graph LR
     subgraph application [HA Service]
     source(Sources tasks);
     monitoring(Monitoring tasks);
